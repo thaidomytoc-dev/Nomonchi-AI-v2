@@ -2,7 +2,6 @@
   "appId": "com.nomonchi.app",
   "appName": "Nomonchi",
   "webDir": "dist",
-  "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https"
   },
