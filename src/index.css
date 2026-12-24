@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@source "../index.html";
+@source "../public/nomonchi-app.js";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --color-darkBg: #0b0c10;
+  --color-darkCard: #14161f;
+  --color-accentPink: #ff4d8d;
+  --color-accentPurple: #8b5cf6;
+  --color-accentCyan: #22d3ee;
+}

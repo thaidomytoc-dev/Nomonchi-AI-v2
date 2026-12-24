@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0c10">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Nomonchi - Trò chuyện cùng Tri kỷ AI</title>
+    <meta name="description" content="Nomonchi - Trò chuyện cùng Tri kỷ AI với hệ thống cấp độ cảm xúc hai chiều từ -100% đến 200%, tạo hồ sơ nhanh, cài đặt PWA và sẵn sàng đóng gói Android APK.">
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="BZWVPY7WzbrBOnDP207R3bIHECoGTwjtfvS8LQYFlOY" />
+    <meta name="monetag" content="9b14db90b57eb1eedcd784deff8f18ab">
+    <meta property="og:title" content="Nomonchi - Trò chuyện cùng Tri kỷ AI">
+    <meta property="og:description" content="Nomonchi - Trò chuyện cùng Tri kỷ AI với hệ thống cấp độ cảm xúc hai chiều từ 0% đến 200%, tạo hồ sơ nhanh và trải nghiệm tương tác sống động trên web.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nomonchi">
+    <meta property="og:url" content="https://nomonchi-web-app.web.app/">
+    <meta property="og:image" content="https://nomonchi-web-app.web.app/logo.png">
+    <meta name="application-name" content="Nomonchi">
+    <meta name="apple-mobile-web-app-title" content="Nomonchi">
+    <link rel="canonical" href="https://nomonchi-web-app.web.app/">
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png">
+    <link rel="shortcut icon" href="/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Nomonchi",
+      "alternateName": ["Nomonchi AI", "Nomonchi - Trò chuyện cùng Tri kỷ AI"],
+      "url": "https://nomonchi-web-app.web.app/"
+    }
+    </script>
+    <!-- Tailwind CSS bundled via Vite for offline PWA/APK support -->
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 17, 26, 0.45);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 77, 141, 0.32);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 77, 141, 0.65);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(20, 22, 31, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-light {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .msg-anim {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(14px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .card-anim {
+            animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(255, 77, 141, 0.35)); }
+            50% { filter: drop-shadow(0 0 10px rgba(255, 77, 141, 0.75)); }
+        }
+        .affection-glow {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        /* Typing Dots */
+        .typing-dot {
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Action text styling (*mỉm cười* & <hành động>) */
+        .action-text {
+            color: rgba(229, 231, 235, 0.68);
+            opacity: 0.62;
+            font-style: italic;
+            font-size: 0.9em;
+            font-weight: 400;
+        }
+        .user-bubble .action-text {
+            color: rgba(255, 255, 255, 0.72);
+            opacity: 0.64;
+        }
+
+        /* Inner thought box ([Suy nghĩ: ...]) */
+        .inner-thought-box {
+            display: block;
+            margin-top: 0.45rem;
+            padding: 0.38rem 0.62rem;
+            border-left: 2px solid rgba(244, 114, 182, 0.55);
+            background: rgba(255, 255, 255, 0.045);
+            border-radius: 0 0.55rem 0.55rem 0;
+            color: rgba(249, 168, 212, 0.9);
+            font-style: italic;
+            font-size: 0.84em;
+            line-height: 1.42;
+        }
+        html[data-hide-thought="true"] .inner-thought-box {
+            display: none;
+        }
+
+        /* Hide horizontal scrollbar on filter pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth SVG ring & bar transition */
+        .affection-ring-circle {
+            transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .affection-bar-fill {
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+        }
+
+        /* Dating Card Deck */
+        .deck-card {
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            will-change: transform, opacity;
+        }
+        .deck-card-transition {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+        }
+        .h-dvh-screen {
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        /* Fluid Sizing (300px -> 600px+) & Liquid Glass Bottom Nav */
+        .liquid-glass-nav {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(18, 20, 30, 0.62));
+            backdrop-filter: blur(24px) saturate(185%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        .home-header-pad {
+            padding: clamp(0.45rem, 1.8vw, 0.7rem) clamp(0.65rem, 3vw, 1.5rem);
+        }
+        .home-brand-title {
+            font-size: clamp(1rem, 4.4vw, 1.25rem);
+        }
+        .home-create-btn {
+            font-size: clamp(0.68rem, 2.8vw, 0.78rem);
+            padding: clamp(0.4rem, 1.6vw, 0.5rem) clamp(0.6rem, 2.5vw, 0.9rem);
+        }
+        .card-title-fluid {
+            font-size: clamp(1.3rem, 5.8vw, 1.95rem);
+            line-height: 1.15;
+        }
+        .card-bio-fluid {
+            font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+            line-height: 1.45;
+        }
+        .card-tag-fluid {
+            font-size: clamp(0.62rem, 2.5vw, 0.72rem);
+            padding: clamp(0.18rem, 0.7vw, 0.28rem) clamp(0.5rem, 2vw, 0.68rem);
+        }
+        .deck-action-sm {
+            width: clamp(2.55rem, 11.5vw, 3.15rem);
+            height: clamp(2.55rem, 11.5vw, 3.15rem);
+        }
+        .deck-action-md {
+            width: clamp(2.9rem, 13vw, 3.55rem);
+            height: clamp(2.9rem, 13vw, 3.55rem);
+        }
+        .deck-action-cta {
+            height: clamp(2.9rem, 13vw, 3.55rem);
+            font-size: clamp(0.76rem, 3.4vw, 0.92rem);
+            padding: 0 clamp(0.85rem, 3.8vw, 1.4rem);
+        }
+        .nav-pill-btn {
+            padding: clamp(0.35rem, 1.4vw, 0.48rem) clamp(0.2rem, 1.2vw, 0.5rem);
+        }
+        .nav-pill-label {
+            font-size: clamp(0.58rem, 2.3vw, 0.69rem);
+        }
+
+        /* Auto Device Tiering (narrow ~300-335px, standard 360-430px, wide 600px+, low perf) */
+        html[data-screen-tier="narrow"] .home-header-pad {
+            padding: 0.4rem 0.55rem;
+        }
+        html[data-screen-tier="narrow"] .home-create-btn {
+            padding: 0.35rem 0.55rem;
+            font-size: 0.66rem;
+        }
+        html[data-screen-tier="narrow"] .card-title-fluid {
+            font-size: 1.22rem;
+        }
+        html[data-screen-tier="narrow"] .card-tag-fluid {
+            font-size: 0.6rem;
+            padding: 0.16rem 0.45rem;
+        }
+        html[data-screen-tier="narrow"] .card-bio-fluid {
+            font-size: 0.72rem;
+        }
+        html[data-screen-tier="narrow"] .deck-action-sm {
+            width: 2.4rem;
+            height: 2.4rem;
+        }
+        html[data-screen-tier="narrow"] .deck-action-md {
+            width: 2.75rem;
+            height: 2.75rem;
+        }
+        html[data-screen-tier="narrow"] .deck-action-cta {
+            height: 2.75rem;
+            font-size: 0.74rem;
+            padding: 0 0.75rem;
+        }
+        html[data-screen-tier="narrow"] #liquid-bottom-nav {
+            width: 96vw;
+            bottom: 0.45rem;
+        }
+        html[data-screen-tier="narrow"] .nav-pill-label {
+            font-size: 0.56rem;
+        }
+
+        html[data-screen-tier="wide"] #tab-panel-home,
+        html[data-screen-tier="wide"] #tab-panel-search,
+        html[data-screen-tier="wide"] #tab-panel-chats,
+        html[data-screen-tier="wide"] #tab-panel-profile {
+            max-width: 720px;
+        }
+        html[data-screen-tier="wide"] #home-deck-stage {
+            aspect-ratio: 3 / 4;
+            max-height: calc(100dvh - 13.5rem);
+            width: auto;
+            max-width: min(92vw, 440px);
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Low-end / High-DPI performance optimization: reduce heavy blur & pulse animations */
+        html[data-perf-tier="low"] .glass,
+        html[data-perf-tier="low"] .glass-light,
+        html[data-perf-tier="low"] .liquid-glass-nav {
+            backdrop-filter: blur(6px) !important;
+            -webkit-backdrop-filter: blur(6px) !important;
+        }
+        html[data-perf-tier="low"] .affection-glow,
+        html[data-perf-tier="low"] .animate-pulse {
+            animation: none !important;
+            filter: none !important;
+        }
+
+        /* App Settings Dynamic Glass Blur & Font Scale */
+        :root {
+            --glass-blur: 24px;
+            --chat-font-size: 14px;
+        }
+        .liquid-glass-nav {
+            backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(185%);
+        }
+        #chat-messages .msg-anim {
+            font-size: var(--chat-font-size);
+        }
+    </style>
+</head>
+<body class="bg-[#090a0f] text-gray-100 h-dvh-screen w-screen overflow-hidden flex selection:bg-pink-500/30 selection:text-pink-200">
+
+    <!-- Splash Screen (Màn hình chào mở đầu) -->
+    <div id="splash-screen" onclick="hideSplashScreen()" class="fixed inset-0 z-[100] bg-[#070b14] flex flex-col items-center justify-end transition-opacity duration-500 cursor-pointer">
+        <img src="/assets/nomonchi/img_00_c1e25e2be8.jpg" alt="Nomonchi" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+    <!-- =========================================================================
+         VIEW 1: TRANG CHỦ CHỌN NHÂN VẬT KIỂU APP TÌNH YÊU / KẾT ĐÔI (HOME VIEW)
+         ========================================================================= -->
+    <section id="home-view" class="w-full h-full flex flex-col bg-[#090a0f] relative overflow-hidden z-20 transition-opacity duration-300">
+        <!-- Ambient Background Glows -->
+        <div class="fixed top-[-12%] left-[-10%] w-80 h-80 bg-pink-600/15 rounded-full blur-[110px] pointer-events-none"></div>
+        <div class="fixed bottom-[-12%] right-[-10%] w-80 h-80 bg-purple-600/15 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <!-- Compact Home Header -->
+        <header class="relative z-30 glass border-b border-white/10 home-header-pad shrink-0">
+            <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-9 h-9 rounded-2xl overflow-hidden border border-pink-400/40 shadow-lg shadow-pink-500/25 shrink-0 bg-[#0b1322]">
+                        <img src="/assets/nomonchi/img_01_2990585f52.jpg" alt="Nomonchi" class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-display font-extrabold home-brand-title tracking-tight bg-gradient-to-r from-pink-400 via-purple-300 to-cyan-300 bg-clip-text text-transparent leading-tight truncate">Nomonchi</h1>
+                        <p class="text-[10px] text-gray-400 truncate hidden min-[360px]:block">Vuốt chọn tri kỷ của bạn</p>
+                    </div>
+                </div>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="header-bell-btn" onclick="openNotificationsModal()" class="relative p-2 rounded-xl glass-light hover:bg-white/15 text-gray-200 border border-white/15 transition flex items-center justify-center active:scale-95 shrink-0" title="Thông báo">
+                        <i class="fa-solid fa-bell text-xs sm:text-sm"></i>
+                        <span id="bell-unread-dot" class="hidden absolute top-1 right-1 w-2 h-2 rounded-full bg-pink-500 ring-2 ring-[#090a0f]"></span>
+                    </button>
+
+                    <button type="button" onclick="openAppSettingsModal()" class="p-2 rounded-xl glass-light hover:bg-white/15 text-gray-200 border border-white/15 transition flex items-center gap-1.5 text-xs font-semibold active:scale-95 shrink-0" title="Cài đặt ứng dụng">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="hidden sm:inline">Cài đặt</span>
+                    </button>
+
+                    <button type="button" onclick="switchHomeTab('profile')" class="p-1 rounded-xl glass-light hover:bg-white/10 border border-white/10 transition active:scale-95 shrink-0 hidden min-[340px]:flex items-center gap-1.5" title="Hồ sơ của bạn">
+                        <div id="home-user-avatar-wrap" class="w-7 h-7 rounded-full bg-white/10 border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
+                            <i id="home-user-avatar-icon" class="fa-solid fa-user text-gray-300 text-xs"></i>
+                            <img id="home-user-avatar" src="" alt="User" class="hidden w-full h-full object-cover">
+                        </div>
+                        <span id="home-user-name" class="text-xs font-semibold text-gray-200 hidden sm:inline max-w-[75px] truncate pr-1">Khách</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===============================================================
+             TAB 1: TRANG CHỦ (THẺ NHÂN VẬT LỚN & NÚT HÀNH ĐỘNG NHANH)
+             =============================================================== -->
+        <div id="tab-panel-home" class="flex-1 flex flex-col min-h-0 w-full max-w-3xl mx-auto px-[clamp(0.55rem,2.6vw,1.25rem)] pt-2 pb-[calc(4.6rem+env(safe-area-inset-bottom))]">
+            <!-- Category Filter Pills (Single Compact Row) -->
+            <div class="flex items-center justify-between gap-2 pb-1.5 shrink-0">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-1" id="home-filter-tabs">
+                    <button type="button" onclick="setHomeFilter('all')" data-filter="all" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-pink-500 text-white shadow-md shadow-pink-500/25">
+                        Tất cả
+                    </button>
+                    <button type="button" onclick="setHomeFilter('boygirl')" data-filter="boygirl" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-pink-200 border border-pink-500/25">
+                        Boygirl
+                    </button>
+                    <button type="button" onclick="setHomeFilter('bl')" data-filter="bl" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-cyan-200 border border-cyan-500/25">
+                        Boylove
+                    </button>
+                    <button type="button" onclick="setHomeFilter('gl')" data-filter="gl" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-fuchsia-200 border border-fuchsia-500/25">
+                        Girllove
+                    </button>
+                    <button type="button" onclick="setHomeFilter('jealous')" data-filter="jealous" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-rose-200 border border-rose-500/25">
+                        Chiếm hữu
+                    </button>
+                    <button type="button" onclick="setHomeFilter('twisted')" data-filter="twisted" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-purple-200 border border-purple-500/25">
+                        Tâm lý
+                    </button>
+                    <button type="button" onclick="setHomeFilter('goofy')" data-filter="goofy" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-amber-200 border border-amber-500/25">
+                        Ngốc nghếch
+                    </button>
+                    <button type="button" onclick="setHomeFilter('chatted')" data-filter="chatted" class="filter-pill shrink-0 px-3 py-1 rounded-full text-[11px] font-semibold transition bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10">
+                        Đã chat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Large Responsive Dating Card Deck -->
+            <div class="flex-1 flex flex-col items-center justify-between min-h-0 w-full max-w-[460px] mx-auto">
+                <div id="home-deck-stage" class="relative w-full flex-1 min-h-0 flex items-center justify-center">
+                    <!-- Cards rendered dynamically by JS -->
+                </div>
+
+                <!-- Quick Action Controls: Quay lại | Bỏ qua | Trò chuyện ngay -->
+                <div id="home-deck-actions" class="w-full pt-2.5 flex items-center justify-center gap-[clamp(0.5rem,3vw,1rem)] shrink-0">
+                    <button type="button" onclick="prevDeckCard()" class="deck-action-sm rounded-full glass border border-amber-400/35 text-amber-300 hover:bg-amber-500/20 flex items-center justify-center shadow-lg transition active:scale-90 shrink-0" title="Quay lại">
+                        <i class="fa-solid fa-rotate-left text-sm sm:text-base"></i>
+                    </button>
+
+                    <button type="button" onclick="nextDeckCard(true)" class="deck-action-md rounded-full glass border border-rose-400/35 text-rose-400 hover:bg-rose-500/20 flex items-center justify-center shadow-lg transition active:scale-90 shrink-0" title="Bỏ qua">
+                        <i class="fa-solid fa-xmark text-lg sm:text-xl"></i>
+                    </button>
+
+                    <button type="button" onclick="openCurrentDeckChat()" class="deck-action-cta flex-1 max-w-[220px] rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-display font-bold shadow-xl shadow-pink-500/30 flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap">
+                        <i class="fa-solid fa-comment-heart text-sm sm:text-base"></i>
+                        <span data-i18n="btn_chat_now">Trò chuyện ngay</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 2: TÌM KIẾM NHANH NHÂN VẬT
+             =============================================================== -->
+        <div id="tab-panel-search" class="hidden flex-1 flex-col min-h-0 w-full max-w-3xl mx-auto px-[clamp(0.65rem,3vw,1.25rem)] pt-3 pb-[calc(5rem+env(safe-area-inset-bottom))] overflow-y-auto space-y-3">
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-pink-400 text-xs"></i>
+                    <input type="text" id="home-search-input" oninput="renderSearchTab()" placeholder="Tìm theo tên, tính cách, sở thích (Cà phê, Mèo, Đọc sách)..." class="w-full bg-white/5 focus:bg-black/60 border border-white/15 focus:border-pink-500/50 rounded-2xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-gray-400 focus:outline-none transition">
+                    <button type="button" onclick="clearHomeSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white text-xs">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <button type="button" onclick="syncAllWithFirestore(true)" title="Cập nhật nhân vật mới nhất" class="px-3 py-2.5 rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/15 text-xs text-gray-200 flex items-center gap-1.5 shrink-0 transition active:scale-95">
+                    <i id="search-sync-icon" class="fa-solid fa-arrows-rotate text-pink-300"></i>
+                    <span class="hidden sm:inline">Làm mới</span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button type="button" onclick="quickSearchTag('Cà phê')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-pink-500/20 border border-white/10 text-[11px] text-gray-200 transition">☕ Cà phê</button>
+                <button type="button" onclick="quickSearchTag('Đọc sách')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-pink-500/20 border border-white/10 text-[11px] text-gray-200 transition">📚 Đọc sách</button>
+                <button type="button" onclick="quickSearchTag('Mèo')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-pink-500/20 border border-white/10 text-[11px] text-gray-200 transition">🐱 Mèo</button>
+                <button type="button" onclick="quickSearchTag('Trò chơi')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-pink-500/20 border border-white/10 text-[11px] text-gray-200 transition">🎮 Trò chơi</button>
+                <button type="button" onclick="quickSearchTag('Nam - Nữ')" class="px-2.5 py-1 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-500/25 text-[11px] text-pink-200 transition">💞 Nam - Nữ</button>
+                <button type="button" onclick="quickSearchTag('Nam - Nam')" class="px-2.5 py-1 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/25 text-[11px] text-cyan-200 transition">💎 Nam - Nam</button>
+                <button type="button" onclick="quickSearchTag('Nữ - Nữ')" class="px-2.5 py-1 rounded-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-500/25 text-[11px] text-fuchsia-200 transition">🌸 Nữ - Nữ</button>
+                <button type="button" onclick="quickSearchTag('Chiếm hữu')" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/25 text-[11px] text-rose-200 transition">🔥 Chiếm hữu</button>
+            </div>
+
+            <div id="tab-search-results" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
+                <!-- Search results rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 3: TRÒ CHUYỆN (DANH SÁCH NHÂN VẬT ĐÃ NHẮN TIN)
+             =============================================================== -->
+        <div id="tab-panel-chats" class="hidden flex-1 flex-col min-h-0 w-full max-w-3xl mx-auto px-[clamp(0.65rem,3vw,1.25rem)] pt-3 pb-[calc(5rem+env(safe-area-inset-bottom))] overflow-y-auto space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="font-display font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-pink-400"></i> Cuộc trò chuyện gần đây
+                </h2>
+                <span id="tab-chats-count" class="text-xs text-gray-400">0 nhân vật</span>
+            </div>
+
+            <div id="tab-chats-list" class="space-y-2.5 pb-4">
+                <!-- Chatted characters rendered dynamically -->
+            </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 4: HỒ SƠ (AVATAR TRÒN, ĐĂNG NHẬP/ĐĂNG KÝ & NHÂN VẬT ĐÃ TẠO)
+             =============================================================== -->
+        <div id="tab-panel-profile" class="hidden flex-1 flex-col min-h-0 w-full max-w-3xl mx-auto px-[clamp(0.65rem,3vw,1.25rem)] pt-3 pb-[calc(5rem+env(safe-area-inset-bottom))] overflow-y-auto space-y-3.5">
+            <!-- User Info Card with Circular Avatar & Auth Button -->
+            <div class="glass rounded-3xl p-4 border border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="onProfileIdentityClick()">
+                    <div id="tab-profile-avatar-wrap" class="w-14 h-14 rounded-full bg-white/10 border-2 border-white/20 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+                        <i id="tab-profile-avatar-icon" class="fa-solid fa-user text-gray-300 text-xl"></i>
+                        <img id="tab-profile-user-avatar" src="" alt="Avatar" class="hidden w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="tab-profile-user-name" class="font-display font-bold text-base text-white truncate">Khách</h3>
+                            <button type="button" id="profile-edit-btn" onclick="event.stopPropagation(); openUserSettingsModal('profile')" class="hidden p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 text-[11px] transition" title="Sửa hồ sơ">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                        </div>
+                        <p id="tab-profile-user-bio" class="text-xs text-gray-300 line-clamp-1 mt-0.5"></p>
+                    </div>
+                </div>
+                <button type="button" id="profile-login-btn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500/25 to-purple-500/25 hover:from-pink-500/40 hover:to-purple-500/40 text-pink-200 border border-pink-400/35 text-xs font-semibold shrink-0 transition active:scale-95">
+                    <i class="fa-solid fa-right-to-bracket mr-1.5"></i><span data-i18n="btn_login_register">Đăng nhập / Đăng ký</span>
+                </button>
+            </div>
+
+            <!-- Compact User-Friendly Utility Row (Bánh Rán + Nhân vật đã thích + Cài đặt) -->
+            <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="openProfileDorayakiModal()" class="p-2.5 sm:p-3 rounded-2xl glass border border-amber-400/30 hover:bg-amber-500/10 flex items-center justify-between gap-1.5 transition active:scale-[0.99]">
+                    <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-amber-200 min-w-0">
+                        <span class="shrink-0"><svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg></span>
+                        <span class="truncate">Dorayaki</span>
+                    </span>
+                    <span id="profile-dorayaki-count" class="px-1.5 py-0.5 rounded-full bg-amber-500/25 text-amber-200 text-[11px] font-bold shrink-0">?</span>
+                </button>
+
+                <button type="button" onclick="openLikedCharsModal()" class="p-2.5 sm:p-3 rounded-2xl glass border border-pink-500/25 hover:bg-pink-500/10 flex items-center justify-between gap-1.5 transition active:scale-[0.99]">
+                    <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-white min-w-0">
+                        <i class="fa-solid fa-heart text-pink-400 shrink-0"></i>
+                        <span class="truncate" data-i18n="profile_liked">Đã thích</span>
+                    </span>
+                    <span id="tab-profile-liked-count" class="px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-200 text-[11px] font-bold shrink-0">0</span>
+                </button>
+
+                <button type="button" onclick="openAppSettingsModal()" class="p-2.5 sm:p-3 rounded-2xl glass border border-white/15 hover:bg-white/10 flex items-center justify-between gap-1.5 transition active:scale-[0.99]">
+                    <span class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-white min-w-0">
+                        <i class="fa-solid fa-gear text-cyan-300 shrink-0"></i>
+                        <span class="truncate" data-i18n="btn_settings">Cài đặt</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-gray-400 text-[10px] shrink-0"></i>
+                </button>
+            </div>
+
+            <!-- Main Space: Created Characters List -->
+            <div class="space-y-2.5 pb-4 flex-1">
+                <div class="flex items-center justify-between px-1">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-200 flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-pink-400"></i> <span data-i18n="profile_created">Nhân vật bạn đã tạo</span> (<span id="tab-profile-created-count">0</span>)
+                    </h4>
+                    <button type="button" onclick="openCreateCharModal()" class="text-xs text-pink-400 hover:text-pink-300 font-semibold">+ Tạo mới</button>
+                </div>
+                <div id="tab-profile-created-list" class="space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         FLOATING LIQUID GLASS BOTTOM NAVIGATION BAR (4 MỤC CHÍNH)
+         ========================================================================= -->
+    <nav id="liquid-bottom-nav" class="fixed bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 w-[min(95vw,460px)] pb-[env(safe-area-inset-bottom)]">
+        <div class="liquid-glass-nav rounded-[26px] p-1.5 grid grid-cols-5 gap-1 items-center">
+            <button type="button" onclick="switchHomeTab('home')" data-nav="home" class="nav-pill-btn rounded-[20px] flex flex-col items-center justify-center gap-0.5 transition-all duration-200 bg-gradient-to-r from-pink-500/35 to-purple-500/35 border border-pink-400/45 text-white shadow-lg shadow-pink-500/20">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span class="nav-pill-label font-semibold truncate max-w-full" data-i18n="nav_home">Trang chủ</span>
+            </button>
+            <button type="button" onclick="switchHomeTab('search')" data-nav="search" class="nav-pill-btn rounded-[20px] flex flex-col items-center justify-center gap-0.5 transition-all duration-200 text-gray-300/85 hover:text-white hover:bg-white/10 border border-transparent">
+                <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                <span class="nav-pill-label font-semibold truncate max-w-full" data-i18n="nav_search">Tìm kiếm</span>
+            </button>
+            <button type="button" onclick="openCreateCharModal()" class="mx-auto w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white shadow-lg shadow-pink-500/35 border border-white/25 flex items-center justify-center transition active:scale-90" title="Tạo nhân vật mới">
+                <i class="fa-solid fa-plus text-sm sm:text-base"></i>
+            </button>
+            <button type="button" onclick="switchHomeTab('chats')" data-nav="chats" class="nav-pill-btn relative rounded-[20px] flex flex-col items-center justify-center gap-0.5 transition-all duration-200 text-gray-300/85 hover:text-white hover:bg-white/10 border border-transparent">
+                <i class="fa-solid fa-comments text-sm"></i>
+                <span class="nav-pill-label font-semibold truncate max-w-full" data-i18n="nav_chats">Trò chuyện</span>
+                <span id="nav-chats-badge" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-pink-500"></span>
+            </button>
+            <button type="button" onclick="switchHomeTab('profile')" data-nav="profile" class="nav-pill-btn rounded-[20px] flex flex-col items-center justify-center gap-0.5 transition-all duration-200 text-gray-300/85 hover:text-white hover:bg-white/10 border border-transparent">
+                <i class="fa-solid fa-user text-sm"></i>
+                <span class="nav-pill-label font-semibold truncate max-w-full" data-i18n="nav_profile">Hồ sơ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================================
+         VIEW 2: PHÒNG TRÒ CHUYỆN (CHAT ROOM VIEW - GIỮ NGUYÊN)
+         ========================================================================= -->
+    <div id="chat-view" class="w-full h-full hidden">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden md:hidden transition-opacity"></div>
+
+        <!-- LEFT SIDEBAR -->
+        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-40 w-80 max-w-[85vw] glass border-r border-white/10 flex flex-col transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            <!-- App Logo Header -->
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <div onclick="switchToHomeView()" class="flex items-center gap-2.5 cursor-pointer group" title="Về Trang Chủ">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden border border-pink-400/40 shadow-lg shadow-pink-500/25 group-hover:scale-105 transition shrink-0 bg-[#0b1322]">
+                        <img src="/assets/nomonchi/img_01_2990585f52.jpg" alt="Nomonchi" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg bg-gradient-to-r from-pink-400 via-purple-300 to-cyan-300 bg-clip-text text-transparent">Nomonchi</h1>
+                        <p class="text-[11px] text-gray-400">Vuốt chọn tri kỷ của bạn</p>
+                    </div>
+                </div>
+                <button type="button" onclick="openCreateCharModal()" title="Tạo nhân vật mới" class="p-2.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-400 border border-pink-500/30 transition flex items-center gap-1.5 text-xs font-medium">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Tạo mới</span>
+                </button>
+            </div>
+
+            <!-- Back to Home Quick Button -->
+            <div class="px-3 pt-3">
+                <button type="button" onclick="switchToHomeView()" class="w-full py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-pink-500/15 text-gray-200 hover:text-pink-300 border border-white/10 hover:border-pink-500/30 transition flex items-center justify-between text-xs font-semibold">
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-house text-pink-400"></i> Trang chủ chọn nhân vật
+                    </span>
+                    <i class="fa-solid fa-arrow-right-from-bracket text-[11px] opacity-60"></i>
+                </button>
+            </div>
+
+            <!-- Character List -->
+            <div class="flex-1 overflow-y-auto p-3 space-y-2.5" id="character-list">
+                <!-- Render dynamically by JS -->
+            </div>
+
+            <!-- User Profile Footer -->
+            <div class="p-3.5 border-t border-white/10 bg-black/20">
+                <div class="flex items-center justify-between gap-2 p-2 rounded-xl glass-light hover:bg-white/10 transition cursor-pointer" onclick="openUserSettingsModal('profile')">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img id="sidebar-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" onerror="this.onerror=null;this.src='https://placehold.co/150x150/1f2937/f472b6?text=You'" alt="User Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-pink-500/50 shrink-0">
+                        <div class="min-w-0">
+                            <p id="sidebar-user-name" class="text-sm font-semibold text-white truncate">Bạn</p>
+                            <p class="text-[11px] text-pink-400 flex items-center gap-1">
+                                <i class="fa-solid fa-sliders text-[10px]"></i> Cài đặt & Bộ não AI
+                            </p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-500 text-xs pr-1"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="flex-1 flex flex-col relative h-full min-w-0 bg-[#0b0c10]">
+            <!-- Dynamic Chat Wallpaper Layer -->
+            <div id="chat-wallpaper-layer" class="absolute inset-0 bg-cover bg-center transition-all duration-500 pointer-events-none z-0"></div>
+            <!-- Wallpaper Dim/Blur Overlay -->
+            <div id="chat-wallpaper-overlay" class="absolute inset-0 bg-[#0b0c10] transition-all duration-200 pointer-events-none z-0" style="opacity: 0.78; backdrop-filter: blur(4px);"></div>
+
+            <!-- Top Chat Navbar -->
+            <header class="relative z-20 glass border-b border-white/10 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                    <!-- Back to Home Button -->
+                    <button type="button" onclick="switchToHomeView()" class="p-2.5 sm:px-3 sm:py-2 rounded-xl bg-white/5 hover:bg-pink-500/20 text-gray-200 hover:text-pink-300 border border-white/10 transition flex items-center gap-1.5 text-xs font-medium shrink-0" title="Quay lại Trang chủ">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="hidden lg:inline">Trang chủ</span>
+                    </button>
+
+                    <!-- Mobile Sidebar Toggle Button -->
+                    <button type="button" onclick="toggleSidebar()" class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 shrink-0" title="Danh sách nhân vật">
+                        <i class="fa-solid fa-users"></i>
+                    </button>
+                    
+                    <!-- Active Character Info with SVG Affection Ring -->
+                    <div id="header-avatar-ring-wrap" class="relative shrink-0 cursor-pointer flex items-center justify-center" onclick="openCharProfileModal()" title="Nhấn để xem hồ sơ & độ thiện cảm">
+                        <!-- Ring rendered dynamically -->
+                    </div>
+                    
+                    <div class="min-w-0 cursor-pointer flex-1" onclick="openCharProfileModal()">
+                        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                            <h2 id="header-char-name" class="font-display font-bold text-sm sm:text-base text-white truncate">Đang tải...</h2>
+                            <span id="header-vibe-tag" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 shrink-0 hidden sm:inline-block">BL</span>
+                            <span id="header-affection-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-pink-500/20 text-pink-300 border border-pink-500/30 shrink-0">
+                                <i class="fa-solid fa-heart text-[10px] mr-1"></i><span id="header-affection-val">50</span>%
+                            </span>
+                            <span id="header-affection-delta" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0"></span>
+                        </div>
+                        <p id="header-char-status" class="text-[11px] text-gray-300 truncate">Đang trực tuyến • Nhấn để xem hồ sơ</p>
+                        <!-- Header Affection Bar -->
+                        <div id="header-affection-bar-wrap" class="mt-1 max-w-[220px] sm:max-w-[280px]"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button type="button" id="chat-dorayaki-btn" onclick="openDorayakiModal()" class="px-2.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 transition flex items-center gap-1.5 text-xs font-bold active:scale-95" title="Tặng Dorayaki nâng cấp phản hồi nhân vật">
+                        <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg>
+                        <span id="chat-dorayaki-count">?</span>
+                    </button>
+
+
+
+
+
+                    <button type="button" onclick="openAppearanceModal()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 transition" title="Tùy chỉnh Ảnh nền & Ảnh bìa">
+                        <i class="fa-regular fa-image"></i>
+                    </button>
+
+                    <button type="button" onclick="openCharProfileModal()" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 transition" title="Thông tin nhân vật">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages Scroll Area -->
+            <div id="chat-messages" class="relative z-10 flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+                <!-- Messages rendered dynamically -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" class="relative z-10 px-6 py-2 hidden">
+                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass text-xs text-pink-300">
+                    <span id="typing-name" class="font-medium">Nhân vật</span> đang gõ
+                    <span class="flex gap-1 ml-1">
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full typing-dot"></span>
+                        <span class="w-1.5 h-1.5 bg-pink-400 rounded-full typing-dot"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Quick Action & Emotion/Memory Test Suggestions -->
+            <div id="quick-suggestions-bar" class="hidden relative z-20 px-3 sm:px-6 pt-2 items-center gap-2 overflow-x-auto no-scrollbar">
+                <!-- Dynamically adapted to active character -->
+            </div>
+
+            <!-- Chat Input Bar -->
+            <footer class="relative z-20 p-3 sm:p-4">
+                <!-- Action Helper Popover (<..> MiraiMind / DokiChat style) -->
+                <div id="action-helper-bar" class="max-w-4xl mx-auto mb-2 hidden opacity-70 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+                    <div class="bg-[#14161f]/65 backdrop-blur-md rounded-2xl p-1.5 border border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-md">
+                        <button type="button" onclick="insertActionTemplate()" class="shrink-0 px-2.5 py-1 rounded-xl bg-pink-500/15 hover:bg-pink-500/30 text-pink-200/85 hover:text-white border border-pink-400/25 text-xs font-mono font-semibold transition">+ &lt;...&gt;</button>
+                        <button type="button" onclick="insertAction('<nhìn cậu mỉm cười> ')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/15 text-gray-300/85 hover:text-white border border-white/[0.08] text-xs italic transition">&lt;nhìn cậu mỉm cười&gt;</button>
+                        <button type="button" onclick="insertAction('<khẽ thở dài> ')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/15 text-gray-300/85 hover:text-white border border-white/[0.08] text-xs italic transition">&lt;khẽ thở dài&gt;</button>
+                        <button type="button" onclick="insertAction('<ôm chặt lấy> ')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/15 text-gray-300/85 hover:text-white border border-white/[0.08] text-xs italic transition">&lt;ôm chặt lấy&gt;</button>
+                        <button type="button" onclick="insertAction('<nghiêng đầu ngại ngùng> ')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/15 text-gray-300/85 hover:text-white border border-white/[0.08] text-xs italic transition">&lt;nghiêng đầu ngại ngùng&gt;</button>
+                        <button type="button" onclick="insertAction('<nắm lấy tay> ')" class="shrink-0 px-2.5 py-1 rounded-xl bg-white/[0.04] hover:bg-white/15 text-gray-300/85 hover:text-white border border-white/[0.08] text-xs italic transition">&lt;nắm lấy tay&gt;</button>
+                    </div>
+                </div>
+
+                <form id="chat-form" onsubmit="handleSendMessage(event)" class="max-w-4xl mx-auto glass rounded-2xl p-2 flex items-end gap-1.5 sm:gap-2 shadow-xl shadow-black/40 border border-white/15 focus-within:border-pink-500/50 transition">
+                    <button type="button" id="action-toggle-btn" onclick="toggleActionHelper()" class="px-2.5 py-2.5 rounded-xl bg-white/5 hover:bg-pink-500/20 text-pink-300 border border-white/10 text-xs font-mono font-bold transition active:scale-95 shrink-0" title="Chèn hành động <...>">
+                        &lt;..&gt;
+                    </button>
+
+                    <textarea id="message-input" rows="1" placeholder="Nhắn tin hoặc bấm <..> để chèn hành động..." class="flex-1 bg-transparent text-sm sm:text-base text-white placeholder-gray-400 px-2.5 py-2.5 focus:outline-none resize-none max-h-32" onkeydown="handleInputKeydown(event)"></textarea>
+                    
+                    <button type="submit" id="send-btn" class="p-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white shadow-lg shadow-pink-500/25 transition active:scale-95 shrink-0">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. MODAL: SỔ TỪ KHÓA ĐÃ HỌC (AI_KEYWORDS) -->
+    <div id="memory-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-2xl rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl flex flex-col max-h-[88vh]">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-purple-900/30 to-pink-900/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300">
+                        <i class="fa-solid fa-brain text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Sổ Từ Khóa Đã Học • <span id="mem-modal-char-name" class="text-pink-400">AI</span></h3>
+                        <p class="text-xs text-gray-400">Lưu các từ khóa và kỷ niệm quan trọng của nhân vật</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="closeModal('memory-modal'); openUserSettingsModal('brain');" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-500/30 text-[11px] font-semibold transition">
+                        <i class="fa-solid fa-microchip mr-1"></i> Mở Bộ não
+                    </button>
+                    <button type="button" onclick="closeModal('memory-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add Manual Keyword & JSON Situation Form -->
+            <div class="p-4 bg-white/5 border-b border-white/10 space-y-3">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <p class="text-xs font-medium text-purple-300"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Thêm từ khóa / tình huống phản hồi:</p>
+                        <button type="button" onclick="toggleScenarioJsonBox()" class="px-2.5 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border border-purple-500/30 text-[11px] font-semibold transition">
+                            <i class="fa-solid fa-code mr-1"></i> Nhập JSON tình huống
+                        </button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="new-mem-keyword" placeholder="Từ khóa (VD: món ăn, sinh nhật, ghen)" class="sm:w-1/3 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400">
+                        <input type="text" id="new-mem-fact" placeholder="Nội dung kích hoạt (VD: Tớ thích ăn lẩu cay Tứ Xuyên)" class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400">
+                        <button type="button" onclick="addManualMemory()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition shrink-0">
+                            <i class="fa-solid fa-plus mr-1"></i> Lưu từ khóa
+                        </button>
+                    </div>
+                </div>
+                <div id="scenario-json-box" class="hidden pt-2 border-t border-white/10 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] text-gray-300">Dán JSON tình huống (<code>ma_tinh_huong</code>, <code>tu_khoa_nhan_dien</code>, <code>muc_do</code> / <code>ghi_chu_ngu_canh</code>, <code>cau_tra_loi_noi_giam</code> / <code>danh_sach_cau_tra_loi</code>):</span>
+                        <div class="flex items-center gap-3 shrink-0">
+                            <button type="button" onclick="fillSampleScenarioJson()" class="text-[11px] text-cyan-300 hover:text-cyan-200 underline">Điền mẫu JSON</button>
+                            <button type="button" onclick="fillAllIntimacySampleScenariosJson()" class="text-[11px] text-pink-300 hover:text-pink-200 underline">Điền bộ 4 mẫu</button>
+                        </div>
+                    </div>
+                    <textarea id="new-scenario-json" rows="4" placeholder='{"ma_tinh_huong":"...","tu_khoa_nhan_dien":["..."],"ghi_chu_ngu_canh":"...","danh_sach_cau_tra_loi":["..."]}' class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-emerald-200 font-mono focus:outline-none focus:border-purple-400"></textarea>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="addScenarioJsonMemory()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-file-import mr-1"></i> Lưu tình huống JSON
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keyword List -->
+            <div id="memory-list-container" class="p-5 overflow-y-auto flex-1 space-y-2.5">
+                <!-- Keywords injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MODAL: HỒ SƠ NHÂN VẬT CHI TIẾT (HIỂN THỊ TUỔI, SỞ THÍCH, XƯNG HÔ & ĐỘ THIỆN CẢM) -->
+    <div id="profile-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-lg rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col max-h-[90vh]">
+            <!-- Cover Photo Header -->
+            <div class="relative h-44 sm:h-52 w-full bg-gray-900 group">
+                <img id="profile-cover-img" src="" alt="Cover" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#14161f] via-[#14161f]/40 to-transparent"></div>
+                
+                <button type="button" onclick="closeModal('profile-modal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-md">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <button type="button" id="profile-edit-appearance-btn" onclick="openAppearanceModal()" class="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/50 hover:bg-pink-500/80 text-white text-xs font-medium backdrop-blur-md flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-camera"></i> Đổi ảnh bìa & avatar
+                </button>
+
+                <div class="absolute -bottom-11 left-6 flex items-end gap-4">
+                    <div id="profile-avatar-ring-wrap"></div>
+                    <div class="pb-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 id="profile-name" class="font-display font-bold text-xl text-white">Tên nhân vật</h3>
+                            <span id="profile-age-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-pink-200 border border-white/15 text-xs font-semibold">24 tuổi</span>
+                        </div>
+                        <p id="profile-tagline" class="text-xs text-pink-400 font-medium">Danh hiệu</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Details -->
+            <div class="pt-14 px-6 pb-6 overflow-y-auto space-y-4">
+                <!-- Detailed Affection Panel -->
+                <div class="p-4 rounded-2xl bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-cyan-500/10 border border-pink-500/25 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-gray-300 font-medium block">Mức độ thiện cảm & Quan hệ</span>
+                            <span id="profile-affection-text" class="text-sm font-bold text-pink-400">50% - Đang tìm hiểu</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="adjustAffection(-5)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 text-xs font-semibold transition" title="Giảm 5% thiện cảm">-5%</button>
+                            <button type="button" onclick="adjustAffection(5)" class="px-2.5 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-pink-200 border border-pink-500/30 text-xs font-semibold transition" title="Tăng 5% thiện cảm">+5%</button>
+                        </div>
+                    </div>
+                    <div id="profile-affection-bar-wrap"></div>
+                </div>
+
+                <!-- Creator & Real Followers / Likes / Chat Stats -->
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="text-[10px] uppercase tracking-wider text-gray-400 block">Người tạo nhân vật</span>
+                        <span id="profile-creator-name" class="text-sm font-bold text-white truncate block">Nomonchi</span>
+                        <div class="flex flex-wrap items-center gap-2.5 mt-1 text-[11px] text-gray-300">
+                            <span><strong id="profile-followers-count" class="text-pink-300">0</strong> người theo dõi</span>
+                            <span>•</span>
+                            <span><strong id="profile-likes-count" class="text-rose-300">0</strong> lượt thích</span>
+                            <span>•</span>
+                            <span><strong id="profile-chat-count" class="text-cyan-300">0</strong> lượt đã chat</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" id="profile-like-btn" onclick="toggleLikeFromProfile()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 text-gray-200 border border-white/15 text-xs font-bold transition active:scale-95 shrink-0">
+                            <i class="fa-regular fa-heart mr-1"></i>Thích
+                        </button>
+                        <button type="button" id="profile-follow-btn" onclick="toggleFollowCharacter()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-bold shadow-md transition active:scale-95 shrink-0">
+                            <i class="fa-solid fa-plus mr-1"></i>Theo dõi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pronouns & Tags Summary -->
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-[10px] uppercase tracking-wider text-gray-400 block mb-0.5">Tuổi nhân vật</span>
+                        <span id="profile-age-detail" class="text-sm font-semibold text-white">24 tuổi</span>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="text-[10px] uppercase tracking-wider text-gray-400 block mb-0.5">Vai trò / Quan hệ</span>
+                        <span id="profile-relationship-detail" class="text-sm font-semibold text-cyan-300">Tự do</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1.5">Sở thích & Tính cách nổi bật</h4>
+                    <div id="profile-tags-wrap" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-1.5">Tính cách & Tiểu sử</h4>
+                    <p id="profile-personality" class="text-sm text-gray-200 leading-relaxed bg-white/5 p-3.5 rounded-2xl border border-white/10"></p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" id="clear-chat-btn" onclick="clearCurrentChatHistory()" class="p-3 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-300 border border-white/10 text-xs font-medium transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> Xóa lịch sử chat
+                    </button>
+                    <button type="button" id="delete-char-btn" onclick="deleteCurrentCharacter()" class="p-3 rounded-xl bg-red-500/15 hover:bg-red-500/30 text-red-400 border border-red-500/30 text-xs font-medium transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-trash"></i> Xóa nhân vật
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MODAL: TÙY CHỈNH ẢNH BÌA, AVATAR & HÌNH NỀN CHAT -->
+    <div id="appearance-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-pink-400"></i> Tùy Chỉnh Hình Ảnh & Không Gian
+                </h3>
+                <button type="button" onclick="closeModal('appearance-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5">
+                <!-- 1. Chat Wallpaper -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-semibold text-white"><i class="fa-regular fa-image text-pink-400 mr-1.5"></i> Hình nền khung chat</label>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs font-medium border border-pink-500/30 transition">
+                            <i class="fa-solid fa-upload mr-1"></i> Tải ảnh từ máy
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'wallpaper')">
+                        </label>
+                    </div>
+                    <input type="text" id="input-wallpaper-url" placeholder="Hoặc dán đường dẫn (URL) hình nền tại đây..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-400">
+                    
+                    <div class="pt-1">
+                        <div class="flex justify-between text-xs text-gray-300 mb-1">
+                            <span>Độ tối lớp phủ (giúp dễ đọc chữ)</span>
+                            <span id="dim-value-label" class="text-pink-400 font-semibold">78%</span>
+                        </div>
+                        <input type="range" id="wallpaper-dim-slider" min="15" max="95" value="78" oninput="updateWallpaperDim(this.value)" class="w-full accent-pink-500 cursor-pointer">
+                    </div>
+
+                    <div class="flex gap-2 overflow-x-auto pt-1 pb-1">
+                        <button type="button" onclick="setPresetWallpaper('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80')" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 border-transparent hover:border-pink-500 transition">
+                            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=60" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="setPresetWallpaper('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80')" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 border-transparent hover:border-pink-500 transition">
+                            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=200&q=60" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="setPresetWallpaper('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80')" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 border-transparent hover:border-pink-500 transition">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=200&q=60" class="w-full h-full object-cover">
+                        </button>
+                        <button type="button" onclick="setPresetWallpaper('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80')" class="shrink-0 w-16 h-11 rounded-lg overflow-hidden border-2 border-transparent hover:border-pink-500 transition">
+                            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=200&q=60" class="w-full h-full object-cover">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Character Cover Photo (chỉ chủ nhân vật) -->
+                <div id="appearance-cover-section" class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-semibold text-white"><i class="fa-solid fa-panorama text-purple-400 mr-1.5"></i> Ảnh bìa nhân vật hiện tại</label>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-xs font-medium border border-purple-500/30 transition">
+                            <i class="fa-solid fa-upload mr-1"></i> Tải ảnh bìa
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'cover')">
+                        </label>
+                    </div>
+                    <input type="text" id="input-cover-url" placeholder="Hoặc dán link ảnh bìa (Cover)..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-400">
+                </div>
+
+                <!-- 3. Character Avatar (chỉ chủ nhân vật) -->
+                <div id="appearance-avatar-section" class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-semibold text-white"><i class="fa-solid fa-user-astronaut text-indigo-400 mr-1.5"></i> Ảnh đại diện (Avatar) nhân vật</label>
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs font-medium border border-indigo-500/30 transition">
+                            <i class="fa-solid fa-upload mr-1"></i> Tải Avatar
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event, 'charAvatar')">
+                        </label>
+                    </div>
+                    <input type="text" id="input-char-avatar-url" placeholder="Hoặc dán link ảnh đại diện nhân vật..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-400">
+                </div>
+
+                <button type="button" onclick="saveAppearanceSettings()" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-pink-500/25 transition">
+                    Áp dụng & Lưu thay đổi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. MODAL: TẠO NHÂN VẬT MỚI (STUDIO 3 TAB KIỂU DOKICHAT / MIRAIMIND) -->
+    <div id="create-char-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-2 sm:p-4">
+        <div class="glass w-full max-w-2xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col max-h-[92vh]">
+            <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white text-sm shadow">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-white leading-tight">Tạo Nhân Vật Mới</h3>
+                        <p class="text-[11px] text-gray-400">Thiết lập hồ sơ, tính cách và phạm vi hiển thị</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('create-char-modal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Tabs bar kiểu Dokichat / Miraimind -->
+            <div class="px-4 sm:px-5 pt-3 pb-2 border-b border-white/10 bg-black/25 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <button type="button" id="create-tab-btn-1" onclick="switchCreateCharTab(1)" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-pink-500/25 text-pink-200 border border-pink-400/50">
+                    1. Cài đặt cơ bản <span class="text-pink-400">*</span>
+                </button>
+                <button type="button" id="create-tab-btn-2" onclick="switchCreateCharTab(2)" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-white/5 text-gray-400 border border-white/10 hover:text-white">
+                    2. Tính cách & Vai trò <span class="text-pink-400">*</span>
+                </button>
+                <button type="button" id="create-tab-btn-3" onclick="switchCreateCharTab(3)" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap bg-white/5 text-gray-400 border border-white/10 hover:text-white">
+                    3. Mở đầu & Công khai
+                </button>
+            </div>
+
+            <form id="create-char-form" onsubmit="handleCreateCharacter(event)" novalidate class="flex-1 flex flex-col min-h-0">
+                <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                    <!-- TAB 1: CÀI ĐẶT CƠ BẢN -->
+                    <div id="create-tab-panel-1" class="space-y-4">
+                        <!-- Avatar + Ảnh bìa trực quan -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
+                            <div class="flex flex-col items-center gap-2">
+                                <label class="relative group cursor-pointer">
+                                    <img id="new-char-avatar-preview" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" class="w-20 h-20 rounded-full object-cover border-2 border-pink-400/60 shadow-lg">
+                                    <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-pink-500 text-white flex items-center justify-center text-xs shadow border border-[#14161f]">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </span>
+                                    <input type="file" accept="image/*" class="hidden" onchange="handleNewCharFileUpload(event, 'new-char-avatar', 'new-char-avatar-preview')">
+                                </label>
+                                <span class="text-[11px] text-gray-300 font-medium">Ảnh đại diện</span>
+                            </div>
+                            <div class="sm:col-span-2 space-y-2.5">
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">Link ảnh đại diện (hoặc bấm vào vòng tròn để tải ảnh)</label>
+                                    <input type="text" id="new-char-avatar" oninput="updateCreateImgPreview('new-char-avatar', 'new-char-avatar-preview')" placeholder="Dán link ảnh đại diện..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-400">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-400 mb-1">Ảnh bìa / Hình nền trò chuyện (Link hoặc tải lên)</label>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" id="new-char-cover" placeholder="Dán link ảnh bìa..." class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-pink-400">
+                                        <label class="cursor-pointer px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-white flex items-center gap-1 shrink-0">
+                                            <i class="fa-solid fa-upload"></i>
+                                            <input type="file" accept="image/*" class="hidden" onchange="handleNewCharFileUpload(event, 'new-char-cover')">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs text-gray-300 mb-1">Tên nhân vật <span class="text-pink-400">*</span></label>
+                                <input type="text" id="new-char-name" required maxlength="40" placeholder="VD: Lục Đình Kiêu, Yuna..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">Tuổi <span class="text-pink-400">*</span></label>
+                                <input type="number" id="new-char-age" min="1" max="999" value="20" required class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1.5">Giới tính <span class="text-pink-400">*</span></label>
+                            <input type="hidden" id="new-char-gender" value="Nữ">
+                            <input type="hidden" id="new-char-vibe" value="auto">
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-cgender="Nam" onclick="selectCreateCharGender('Nam')" class="create-gender-btn py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-300 transition">Nam</button>
+                                <button type="button" data-cgender="Nữ" onclick="selectCreateCharGender('Nữ')" class="create-gender-btn py-2 rounded-xl bg-pink-500/25 border border-pink-400 text-xs font-semibold text-white transition">Nữ</button>
+                                <button type="button" data-cgender="Khác" onclick="selectCreateCharGender('Khác')" class="create-gender-btn py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-300 transition">Khác</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Tiểu sử nhân vật (hiển thị trên thẻ) <span class="text-pink-400">*</span></label>
+                            <input type="text" id="new-char-tagline" required maxlength="140" placeholder="VD: Anh trai cùng nhà hay cằn nhằn nhưng luôn lo cho em, hoặc bạn thân từ nhỏ..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Thẻ sở thích / Từ khóa tìm kiếm (cách nhau dấu phẩy)</label>
+                            <input type="text" id="new-char-tags" value="Cà phê, Đọc sách, Mèo, Âm nhạc" placeholder="VD: Cà phê, Đọc sách, Mèo, Trò chơi" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TÍNH CÁCH & VAI TRÒ -->
+                    <div id="create-tab-panel-2" class="hidden space-y-3.5">
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Mối quan hệ / Vai trò với bạn (hệ thống tự hiểu xưng hô)</label>
+                            <input type="text" id="new-char-relationship" placeholder="VD: Em gái của user, Đàn anh khóa trên, Bạn cùng bàn, Sếp..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">Mức độ nhập vai</label>
+                                <select id="new-char-roleplay-level" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+                                    <option value="romantic">Tự nhiên / Lãng mạn</option>
+                                    <option value="mature18">Trưởng thành / Táo bạo 18+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 mb-1">Thiện cảm ban đầu (%)</label>
+                                <input type="number" id="new-char-affection" min="-100" max="200" value="0" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Cử chỉ / Thói quen đặc trưng (&lt;...&gt;)</label>
+                            <input type="text" id="new-char-actions" placeholder="VD: <nhìn sâu vào mắt>, <gõ nhẹ tay lên bàn>, <khoanh tay>" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs text-gray-300">Thiết kế tính cách, thói quen nói chuyện & lời thoại mẫu <span class="text-pink-400">*</span></label>
+                                <span class="text-[10px] text-gray-400">Càng chi tiết nhân vật càng nhập vai đúng</span>
+                            </div>
+                            <textarea id="new-char-personality" rows="6" required placeholder="Mô tả tính cách cốt lõi, cách ăn nói, sở thích/ghét, bí mật, mối quan hệ với user hoặc vài câu thoại mẫu của nhân vật..." class="w-full bg-black/40 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white leading-relaxed focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: MỞ ĐẦU & PHẠM VI CÔNG KHAI -->
+                    <div id="create-tab-panel-3" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Bối cảnh / Câu chuyện mở đầu</label>
+                            <textarea id="new-char-setting" rows="3" placeholder="VD: Quán cà phê yên tĩnh ngoài trời mưa lúc 22h, cả hai vừa trú mưa vừa ngồi đối diện nhau..." class="w-full bg-black/40 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 mb-1">Tin nhắn mở đầu (tùy chọn — để trống tự tạo theo bối cảnh)</label>
+                            <textarea id="new-char-greeting" rows="3" placeholder="VD: <khẽ đặt ly trà nóng xuống bàn> Ngoài trời mưa lớn quá, ngồi đây nghỉ một chút đi." class="w-full bg-black/40 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+                            <label class="block text-xs font-semibold text-gray-200">Phạm vi công khai</label>
+                            <input type="hidden" id="new-char-visibility" value="public">
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" data-cvis="public" onclick="selectCreateCharVisibility('public')" class="create-vis-btn p-3 rounded-xl bg-cyan-500/20 border border-cyan-400 text-left transition">
+                                    <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-globe text-cyan-300"></i>Công khai</div>
+                                    <div class="text-[10px] text-gray-300 mt-0.5">Mọi người tìm thấy & chat trên các máy</div>
+                                </button>
+                                <button type="button" data-cvis="private" onclick="selectCreateCharVisibility('private')" class="create-vis-btn p-3 rounded-xl bg-white/5 border border-white/15 text-left transition">
+                                    <div class="text-xs font-bold text-gray-200 flex items-center gap-1.5"><i class="fa-solid fa-lock text-gray-400"></i>Không công khai</div>
+                                    <div class="text-[10px] text-gray-400 mt-0.5">Chỉ tài khoản của bạn nhìn thấy</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer điều hướng bước & Đăng -->
+                <div class="px-4 sm:px-5 py-3.5 border-t border-white/10 bg-black/30 flex items-center justify-between gap-2 shrink-0">
+                    <button type="button" id="create-prev-btn" onclick="prevCreateCharTab()" class="hidden px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-gray-200 transition">
+                        <i class="fa-solid fa-arrow-left mr-1"></i>Quay lại
+                    </button>
+                    <div class="flex-1"></div>
+                    <button type="button" id="create-next-btn" onclick="nextCreateCharTab()" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold text-white transition">
+                        Tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                    <button type="submit" id="create-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-pink-500/25 transition">
+                        Đăng nhân vật
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. MODAL: CÀI ĐẶT (HỒ SƠ CỦA BẠN & BỘ NÃO GHI NHỚ / CẤU HÌNH AI_MEMORY) -->
+    <div id="user-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-2 sm:p-4">
+        <div class="glass w-full max-w-2xl rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col max-h-[92vh]">
+            <!-- Header -->
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-pink-500/30 to-cyan-500/30 border border-white/15 flex items-center justify-center text-pink-300 shrink-0">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h3 id="user-modal-title" class="font-display font-bold text-base sm:text-lg text-white truncate">Chỉnh Sửa Hồ Sơ</h3>
+                        <p id="firestore-sync-status" class="text-[11px] text-cyan-300 truncate">Đang đồng bộ đám mây...</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('user-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400 shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Settings Tabs (ẩn khi đang ở chế độ Sửa Hồ Sơ cá nhân) -->
+            <div id="user-modal-tabs-bar" class="hidden px-4 sm:px-5 pt-3 pb-2 border-b border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar bg-black/20">
+                <button type="button" id="tab-btn-profile" onclick="switchSettingsTab('profile')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-pink-500 text-white shadow-md shadow-pink-500/20">
+                    <i class="fa-solid fa-user mr-1.5"></i> Hồ sơ của bạn
+                </button>
+                <button type="button" id="tab-btn-brain" onclick="switchSettingsTab('brain')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10">
+                    <i class="fa-solid fa-microchip mr-1.5 text-cyan-400"></i> Bộ não ghi nhớ & Cấu hình
+                </button>
+            </div>
+
+            <!-- TAB 1: HỒ SƠ CỦA BẠN -->
+            <div id="settings-tab-profile" class="p-5 overflow-y-auto space-y-4">
+                <div class="flex items-center gap-4">
+                    <img id="user-modal-preview" src="" class="w-16 h-16 rounded-full object-cover border-2 border-pink-500">
+                    <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 text-xs font-medium border border-pink-500/30 transition">
+                        <i class="fa-solid fa-camera mr-1.5"></i> Đổi Avatar của bạn
+                        <input type="file" accept="image/*" class="hidden" onchange="handleUserAvatarUpload(event)">
+                    </label>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Tên hiển thị của bạn</label>
+                    <input type="text" id="input-user-name" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Tuổi</label>
+                        <input type="number" id="input-user-age" min="1" max="150" placeholder="VD: 20" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-300 mb-1">Giới tính nhân vật yêu thích</label>
+                        <select id="input-user-pref-gender" onchange="applyPreferredGenderFilter(this.value, true)" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400">
+                            <option value="Tất cả">Tất cả</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Giới thiệu ngắn</label>
+                    <input type="text" id="input-user-bio" placeholder="VD: Thích nghe nhạc lofi, uống trà sữa..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+                <button type="button" onclick="saveUserSettings()" class="w-full py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-semibold text-sm transition">
+                    Lưu Hồ Sơ
+                </button>
+            </div>
+
+            <!-- TAB 2: BỘ NÃO GHI NHỚ & CẤU HÌNH (AI_MEMORY) -->
+            <div id="settings-tab-brain" class="p-4 sm:p-5 overflow-y-auto space-y-4 hidden">
+                <!-- Character Selector + Sync Button -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl bg-cyan-950/30 border border-cyan-500/25">
+                    <div class="flex-1 min-w-0">
+                        <label class="block text-[11px] text-cyan-300 font-semibold mb-1">
+                            <i class="fa-solid fa-shield-halved mr-1"></i> Chọn nhân vật (Tách biệt dữ liệu từng người)
+                        </label>
+                        <select id="brain-char-select" onchange="onBrainCharChange()" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+                            <!-- Options rendered by JS -->
+                        </select>
+                    </div>
+                    <button type="button" onclick="syncAllWithFirestore(true)" class="px-3.5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 border border-cyan-400/35 text-xs font-semibold transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-arrows-rotate" id="sync-icon"></i>
+                        <span>Đồng bộ Firestore</span>
+                    </button>
+                </div>
+
+                <!-- Character Profile & Pronouns Config -->
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-id-card"></i> Hồ sơ & Cách xưng hô
+                        </h4>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">Lưu riêng từng nhân vật</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] text-gray-300 mb-1">Tên nhân vật</label>
+                            <input type="text" id="brain-char-name" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Tuổi (trong hồ sơ)</label>
+                            <input type="number" id="brain-char-age" min="1" max="999" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Mối quan hệ / Vai trò (VD: Em của user, Đàn anh, Bạn thân)</label>
+                            <input type="text" id="brain-char-relationship" placeholder="VD: Em gái của user, Đàn anh, Bạn thân" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Tag sở thích (cách nhau dấu phẩy)</label>
+                            <input type="text" id="brain-char-tags" placeholder="VD: Cà phê, Đọc sách, Mèo" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Mức độ nhập vai</label>
+                            <select id="brain-char-roleplay-level" class="w-full bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                                <option value="romantic">Tự nhiên / Lãng mạn</option>
+                                <option value="mature18">Trưởng thành / Táo bạo 18+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1">Mẫu hành động đặc trưng (&lt;...&gt;)</label>
+                            <input type="text" id="brain-char-actions" placeholder="VD: <nhìn chăm chú>, <khẽ cười>" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1">Tông giọng / Phong cách nói</label>
+                        <input type="text" id="brain-char-tone" placeholder="VD: Trầm ấm, hơi ghen ngầm, hay dỗi đáng yêu..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1">Tính cách cốt lõi</label>
+                        <textarea id="brain-char-personality" rows="2" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400"></textarea>
+                    </div>
+
+                    <button type="button" onclick="saveBrainProfileConfig()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white text-xs font-semibold transition">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu cấu hình xưng hô & tính cách
+                    </button>
+                </div>
+
+                <!-- Add Memory Item Form -->
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus-circle"></i> Thêm mục ghi nhớ (Sở thích / Thói quen / Kỷ niệm / Biệt danh)
+                    </h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <select id="brain-new-type" class="sm:w-1/3 bg-black/60 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                            <option value="Sở thích">Sở thích</option>
+                            <option value="Thói quen">Thói quen</option>
+                            <option value="Kỷ niệm">Kỷ niệm</option>
+                            <option value="Biệt danh">Biệt danh</option>
+                            <option value="Ghi chú chung">Ghi chú chung</option>
+                        </select>
+                        <input type="text" id="brain-new-content" placeholder="VD: Thích uống trà sữa ít đường vào tối thứ 7" class="flex-1 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+                        <button type="button" onclick="addBrainMemoryItem()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold transition shrink-0">
+                            <i class="fa-solid fa-plus mr-1"></i> Thêm
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Memory Items List -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-xs font-semibold text-gray-300">Ký ức & Thói quen đã lưu (<span id="brain-items-count">0</span>)</span>
+                        <span class="text-[11px] text-gray-400">Tự động cập nhật khi chat</span>
+                    </div>
+                    <div id="brain-items-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. TRANG TOÀN MÀN HÌNH: DANH SÁCH NHÂN VẬT ĐÃ THÍCH -->
+    <div id="liked-chars-modal" class="fixed inset-0 z-50 bg-[#07070c] hidden flex-col h-[100dvh] w-full overflow-hidden">
+        <div class="shrink-0 sticky top-0 z-10 bg-[#0b0b14]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <button type="button" onclick="closeModal('liked-chars-modal')" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-200 transition shrink-0" title="Quay lại">
+                    <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="min-w-0">
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-heart text-pink-400"></i> Nhân vật đã thích
+                    </h3>
+                    <p id="liked-count-badge" class="text-[11px] text-gray-400">0 nhân vật đã lưu</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('liked-chars-modal')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-gray-300 border border-white/10 transition shrink-0">
+                Đóng
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto w-full">
+            <div id="liked-modal-list" class="w-full max-w-4xl mx-auto p-4 sm:p-6 pb-20 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. MODAL: ĐĂNG NHẬP / ĐĂNG KÝ (2 THANH DÀI GOOGLE & EMAIL) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-sm rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="auth-back-btn" onclick="backToAuthChoice()" class="hidden p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-xs transition" title="Quay lại">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                        <i class="fa-solid fa-heart text-pink-400"></i> Chào mừng đến Nomonchi
+                    </h3>
+                </div>
+                <button type="button" onclick="closeModal('auth-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Bước 1: 2 thanh dài chọn phương thức -->
+            <div id="auth-step-choose" class="p-5 space-y-3.5">
+                <p class="text-xs text-gray-300 text-center leading-relaxed pb-1">
+                    Đăng nhập để mở khóa ví Dorayaki, lưu nhân vật và trò chuyện không giới hạn.
+                </p>
+
+                <button type="button" onclick="loginWithGoogle()" class="w-full py-3.5 px-4 rounded-full bg-white hover:bg-gray-100 text-gray-900 font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.2-1.5 3.6-5.5 3.6-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.1 14.5 2.2 12 2.2 6.6 2.2 2.2 6.6 2.2 12s4.4 9.8 9.8 9.8c5.7 0 9.4-4 9.4-9.6 0-.6-.1-1.1-.2-2H12z"/>
+                    </svg>
+                    <span>Tiếp tục với Google</span>
+                </button>
+
+                <button type="button" onclick="showEmailAuthStep()" class="w-full py-3.5 px-4 rounded-full bg-gradient-to-r from-pink-500/25 to-purple-500/25 hover:from-pink-500/40 hover:to-purple-500/40 text-white border border-pink-400/40 font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                    <i class="fa-solid fa-envelope text-pink-300"></i>
+                    <span>Tiếp tục với Email</span>
+                </button>
+
+                <p id="auth-choose-error" class="hidden text-[11px] text-rose-300 text-center"></p>
+            </div>
+
+            <!-- Bước 2: Nhập Email & Mật khẩu (ẩn cho tới khi bấm Tiếp tục với Email) -->
+            <form id="auth-step-email" onsubmit="handleEmailAuthSubmit(event)" class="hidden p-5 space-y-3.5">
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/40 border border-white/10">
+                    <button type="button" id="auth-mode-login-btn" onclick="setEmailAuthMode('login')" class="py-1.5 rounded-xl text-xs font-semibold bg-pink-500 text-white transition">Đăng nhập</button>
+                    <button type="button" id="auth-mode-register-btn" onclick="setEmailAuthMode('register')" class="py-1.5 rounded-xl text-xs font-semibold text-gray-300 hover:text-white transition">Tạo tài khoản</button>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Email</label>
+                    <input type="email" id="auth-email-input" required placeholder="nhapemail@example.com" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Mật khẩu (tối thiểu 6 ký tự)</label>
+                    <input type="password" id="auth-pass-input" required minlength="6" placeholder="••••••••" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <p id="auth-email-error" class="hidden text-[11px] text-rose-300"></p>
+
+                <button type="submit" id="auth-email-submit-btn" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-pink-500/25 transition">
+                    Đăng nhập bằng Email
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7B. MODAL: TẠO HỒ SƠ LẦN ĐẦU SAU KHI ĐĂNG NHẬP -->
+    <div id="onboarding-profile-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-md rounded-3xl overflow-hidden border border-pink-400/35 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="p-4 sm:p-5 border-b border-white/10 bg-gradient-to-r from-pink-950/40 to-purple-950/30">
+                <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-pink-400"></i> Tạo Hồ Sơ Của Bạn
+                </h3>
+                <p class="text-xs text-gray-300 mt-0.5">Hoàn tất hồ sơ để nhận Dorayaki khởi đầu và mở khóa trò chuyện.</p>
+            </div>
+
+            <form onsubmit="handleOnboardingSave(event)" class="p-4 sm:p-5 overflow-y-auto space-y-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-full bg-white/10 border-2 border-pink-500/70 flex items-center justify-center overflow-hidden shrink-0">
+                        <i id="onboard-avatar-icon" class="fa-solid fa-user text-gray-300 text-2xl"></i>
+                        <img id="onboard-avatar-preview" src="" alt="Avatar" class="hidden w-full h-full object-cover">
+                    </div>
+                    <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 text-pink-200 text-xs font-semibold border border-pink-500/30 transition">
+                        <i class="fa-solid fa-camera mr-1.5"></i>Chọn ảnh đại diện
+                        <input type="file" accept="image/*" class="hidden" onchange="handleOnboardAvatarUpload(event)">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Tên hiển thị *</label>
+                    <input type="text" id="onboard-name" required placeholder="Nhập tên của bạn..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Tuổi *</label>
+                    <input type="number" id="onboard-age" required min="18" max="150" placeholder="Từ 18 tuổi trở lên (VD: 18)" class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1.5">Giới tính của bạn *</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectOnboardGender('Nam')" data-ogender="Nam" class="onboard-gender-btn py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-200 transition">Nam</button>
+                        <button type="button" onclick="selectOnboardGender('Nữ')" data-ogender="Nữ" class="onboard-gender-btn py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-200 transition">Nữ</button>
+                        <button type="button" onclick="selectOnboardGender('Khác')" data-ogender="Khác" class="onboard-gender-btn py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-200 transition">Khác</button>
+                    </div>
+                </div>
+
+                <div id="onboard-pref-section" class="space-y-1.5 pt-1">
+                    <label class="block text-xs text-pink-200 font-semibold">Giới tính nhân vật yêu thích *</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" onclick="selectOnboardPrefGender('Nam')" data-opref="Nam" class="onboard-pref-btn py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-200 transition">Nam</button>
+                        <button type="button" onclick="selectOnboardPrefGender('Nữ')" data-opref="Nữ" class="onboard-pref-btn py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-gray-200 transition">Nữ</button>
+                        <button type="button" onclick="selectOnboardPrefGender('Tất cả')" data-opref="Tất cả" class="onboard-pref-btn py-2.5 rounded-xl bg-pink-500/25 border border-pink-400/60 text-xs font-semibold text-white transition">Tất cả</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition active:scale-95">
+                    Lưu hồ sơ &amp; Bắt đầu
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. MODAL: CÀI ĐẶT ỨNG DỤNG (KIỂU DOKI CHAT + TRANG GIỚI THIỆU RIÊNG) -->
+    <div id="app-settings-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-stretch justify-end">
+        <div class="glass w-full max-w-md h-[100dvh] rounded-none sm:rounded-l-3xl overflow-hidden border-l border-white/15 shadow-2xl flex flex-col">
+            <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <button type="button" id="app-settings-back-btn" onclick="closeAboutSubpage()" class="hidden p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs transition shrink-0" title="Quay lại Cài đặt">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <h3 id="app-settings-modal-title" class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2 truncate">
+                        <i class="fa-solid fa-gear text-pink-400"></i> Cài Đặt Ứng Dụng
+                    </h3>
+                </div>
+                <button type="button" onclick="closeModal('app-settings-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400 shrink-0">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- VIEW A: CÀI ĐẶT CHÍNH (3 MỤC GỌN GÀNG) -->
+            <div id="app-settings-main-view" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+                <!-- Mục 1: Cài đặt giao diện -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-palette"></i> <span data-i18n="settings_sec1">1. Cài đặt giao diện</span>
+                    </h4>
+
+                    <div>
+                        <div class="flex justify-between text-xs text-gray-300 mb-1">
+                            <span data-i18n="settings_blur">Độ mờ kính Liquid Glass</span>
+                            <span id="glass-blur-label" class="text-pink-300 font-semibold">24px</span>
+                        </div>
+                        <input type="range" id="setting-glass-blur" min="6" max="32" value="24" oninput="updateAppAppearanceSetting('glassBlur', this.value)" class="w-full accent-pink-500 cursor-pointer">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1" data-i18n="settings_font">Cỡ chữ tin nhắn</label>
+                            <select id="setting-font-size" onchange="updateAppAppearanceSetting('fontSize', this.value)" class="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                                <option value="13">Nhỏ (13px)</option>
+                                <option value="14">Vừa (14px)</option>
+                                <option value="16">Lớn (16px)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-300 mb-1" data-i18n="settings_perf">Tối ưu hiển thị</label>
+                            <select id="setting-perf-mode" onchange="updateAppAppearanceSetting('perfMode', this.value)" class="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+                                <option value="auto">Tự động theo máy</option>
+                                <option value="smooth">Mượt / Tiết kiệm pin</option>
+                                <option value="high">Chất lượng cao</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-gray-300 mb-1" data-i18n="settings_lang">Ngôn ngữ / Language</label>
+                        <select id="setting-language" onchange="updateAppAppearanceSetting('language', this.value)" class="w-full bg-black/60 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-pink-400">
+                            <option value="vi">Tiếng Việt</option>
+                            <option value="en">English</option>
+                            <option value="zh-CN">简体中文 (Tiếng Trung Giản thể)</option>
+                            <option value="zh-TW">繁體中文 (Tiếng Đài Loan Phồn thể)</option>
+                            <option value="ja">日本語 (Tiếng Nhật)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
+                        <div>
+                            <label for="setting-inner-thought" class="block text-xs font-medium text-gray-200">Hiện suy nghĩ thầm của nhân vật</label>
+                            <p class="text-[10px] text-gray-400">Hiển thị phần [Suy nghĩ: ...] thầm kín trong tin nhắn</p>
+                        </div>
+                        <input type="checkbox" id="setting-inner-thought" checked onchange="updateAppAppearanceSetting('showInnerThought', this.checked)" class="w-4 h-4 accent-pink-500 rounded cursor-pointer shrink-0">
+                    </div>
+                </div>
+
+                <!-- Mục 2: Nút mở trang Giới thiệu ứng dụng riêng -->
+                <button type="button" onclick="openAboutSubpage()" class="w-full p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                            <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg> <span data-i18n="settings_sec2">2. Giới thiệu ứng dụng</span>
+                        </h4>
+                        <p class="text-[11px] text-gray-400 mt-1 truncate" data-i18n="settings_sec2_desc">Phiên bản, ý nghĩa tên gọi Nomonchi &amp; quy tắc sử dụng</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 text-xs shrink-0"></i>
+                </button>
+
+                <!-- Mục 3: Chính sách quyền riêng tư (bấm mở riêng) -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
+                    <button type="button" id="privacy-toggle-btn" onclick="togglePrivacyPolicyCard()" class="w-full p-4 hover:bg-white/5 flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span id="privacy-btn-label" data-i18n="settings_sec3_privacy">3. Chính sách quyền riêng tư</span>
+                            </h4>
+                            <p class="text-[11px] text-gray-400 mt-1 truncate" data-i18n="settings_sec3_desc">Bảo mật dữ liệu cục bộ, Firebase &amp; quyền riêng tư</p>
+                        </div>
+                        <i id="privacy-btn-chevron" class="fa-solid fa-chevron-down text-gray-400 text-xs shrink-0 transition-transform"></i>
+                    </button>
+
+                    <div id="privacy-policy-drawer" class="hidden px-4 pb-4 pt-1 border-t border-white/10 bg-black/30 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 pt-2">
+                            <span id="privacy-drawer-title" class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Chính sách quyền riêng tư</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="togglePrivacyBilingual()" id="privacy-bilingual-btn" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] text-gray-200 font-semibold">VI / EN</button>
+                                <button type="button" onclick="togglePrivacyPolicyCard()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] text-gray-300">Đóng</button>
+                            </div>
+                        </div>
+                        <div id="privacy-policy-content" class="text-xs text-gray-300 leading-relaxed space-y-2">
+                            <!-- Rendered dynamically by language -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mục 4: Tài khoản & Đăng xuất -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-check"></i> <span data-i18n="settings_sec4">4. Tài khoản &amp; Đăng xuất</span>
+                    </h4>
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p id="settings-account-status" class="text-xs font-semibold text-white truncate">Đang dùng chế độ Khách (Bạn)</p>
+                            <p class="text-[11px] text-gray-400 truncate">Đồng bộ dữ liệu đám mây tự động</p>
+                        </div>
+                        <button type="button" id="settings-auth-action-btn" onclick="handleAccountSwitchOrLogout()" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/35 text-xs font-semibold shrink-0 transition">
+                            Đăng xuất
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mục 5: Góp ý cho ứng dụng -->
+                <button type="button" onclick="openFeedbackSubpage()" class="w-full p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment-dots"></i> <span>5. Góp ý cho ứng dụng</span>
+                        </h4>
+                        <p class="text-[11px] text-gray-400 mt-1 truncate">Báo lỗi, đề xuất tính năng hoặc gửi cảm nhận của bạn</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400 text-xs shrink-0"></i>
+                </button>
+
+                <!-- Mục 6: Tải ứng dụng (PWA & Android APK) -->
+                <button type="button" id="btn-settings-install-app" onclick="window.openNomonchiInstallModal && window.openNomonchiInstallModal()" class="w-full p-4 rounded-2xl bg-gradient-to-r from-pink-500/15 to-purple-500/15 hover:from-pink-500/25 hover:to-purple-500/25 border border-pink-400/35 flex items-center justify-between gap-3 text-left transition cursor-pointer">
+                    <div class="min-w-0">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-download text-pink-300"></i> <span>6. Tải ứng dụng</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/35 text-[9px] font-semibold text-emerald-200 normal-case tracking-normal">PWA &amp; APK</span>
+                        </h4>
+                        <p class="text-[11px] text-gray-300 mt-1 truncate">Cài nhanh lên điện thoại &amp; hướng dẫn đóng gói APK</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-mobile-screen-button text-pink-300 text-xs"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- VIEW B: TRANG GIỚI THIỆU ỨNG DỤNG RIÊNG (CÓ DÒNG PHIÊN BẢN BẤM 5 LẦN MỞ ADMIN) -->
+            <div id="app-settings-about-view" class="hidden p-5 overflow-y-auto space-y-4">
+                <div class="flex flex-col items-center text-center space-y-2 py-2">
+                    <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-pink-500/30 via-amber-500/25 to-purple-600/30 border border-amber-400/40 flex items-center justify-center shadow-lg">
+                        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.7"/></svg>
+                    </div>
+                    <h4 class="font-display font-extrabold text-xl bg-gradient-to-r from-pink-400 via-amber-200 to-purple-300 bg-clip-text text-transparent">Nomonchi</h4>
+                    <!-- Dòng Phiên bản tách riêng: bấm 5 lần để mở ô PIN Admin -->
+                    <div class="w-full flex justify-end pt-1">
+                        <div id="about-version-secret-trigger" onclick="handleAboutSecretTap()" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-gray-200 cursor-pointer select-none transition">
+                            <span data-i18n="about_version_label">Phiên bản:</span> <span class="text-amber-300 font-bold">v1.0.40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <h5 id="about-story-title" class="text-xs font-bold uppercase tracking-wider text-amber-300">Câu chuyện &amp; Ý nghĩa</h5>
+                    <p id="about-story-body" class="text-xs text-gray-200 leading-relaxed">
+                        Tên <strong>Nomonchi</strong> được ghép từ <strong>No</strong> (Nobita), <strong>Mon</strong> (Doraemon), <strong>C</strong> (Connect - Kết nối) và <strong>i</strong> (Dekisugi), kết hợp cùng đơn vị bánh <strong>Dorayaki</strong> — mang ý nghĩa kết nối người dùng với không gian trò chuyện và nhập vai nhân vật đầy sáng tạo, gần gũi.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <h5 id="about-rules-title" class="text-xs font-bold uppercase tracking-wider text-pink-300">Quy tắc sử dụng</h5>
+                    <p id="about-rules-body" class="text-xs text-gray-300 leading-relaxed">
+                        Giữ gìn không gian nhập vai an toàn, văn minh và tôn trọng lẫn nhau. Hệ thống tự động bảo vệ cộng đồng và nghiêm cấm mọi nội dung vi phạm pháp luật, gây hại hoặc vượt quá chuẩn mực an toàn.
+                    </p>
+                </div>
+            </div>
+
+            <!-- VIEW C: GÓP Ý CHO ỨNG DỤNG -->
+            <div id="app-settings-feedback-view" class="hidden p-5 overflow-y-auto flex-1 space-y-4">
+                <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 space-y-1">
+                    <h5 class="text-xs font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-heart"></i> Lắng nghe ý kiến của bạn
+                    </h5>
+                    <p class="text-[11px] text-gray-300 leading-relaxed">
+                        Mọi góp ý về lỗi hiển thị, tính năng mới hoặc trải nghiệm trò chuyện sẽ giúp Nomonchi hoàn thiện hơn mỗi ngày.
+                    </p>
+                </div>
+
+                <form onsubmit="submitAppFeedback(event)" class="space-y-3.5">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-200 block">Loại góp ý</label>
+                        <select id="feedback-type-select" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white focus:outline-none focus:border-emerald-400/60">
+                            <option value="feature">Đề xuất tính năng mới</option>
+                            <option value="bug">Báo lỗi ứng dụng</option>
+                            <option value="ux">Trải nghiệm &amp; giao diện</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-200 block">Nội dung góp ý <span class="text-rose-400">*</span></label>
+                        <textarea id="feedback-message-input" rows="5" required maxlength="1500" placeholder="Ví dụ: Mong app thêm mục..., hoặc mô tả lỗi bạn vừa gặp..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400/60 resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-semibold text-gray-200 block">Liên hệ lại (không bắt buộc)</label>
+                        <input id="feedback-contact-input" type="text" maxlength="120" placeholder="Email hoặc tên tài khoản để đội ngũ phản hồi" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400/60">
+                    </div>
+
+                    <p id="feedback-status-msg" class="hidden text-xs rounded-xl px-3 py-2"></p>
+
+                    <button type="submit" id="feedback-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Gửi góp ý
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9A. MODAL DORAYAKI TRONG TRÒ CHUYỆN (CHỈ HIỂN THỊ SỐ DƯ & 4 GÓI MỨC ĐỘ) -->
+    <div id="dorayaki-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-md rounded-3xl overflow-hidden border border-amber-400/35 shadow-2xl flex flex-col max-h-[88vh]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-pink-950/30">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center"><svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.7"/></svg></div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">Dorayaki</h3>
+                        <p class="text-xs text-amber-200">Hiện có: <strong id="modal-dorayaki-balance" class="text-amber-300">0</strong> Dorayaki</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('dorayaki-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-2.5">
+                <p class="text-xs text-gray-300 mb-1">Chọn gói Dorayaki cho <strong id="dorayaki-char-name" class="text-pink-300">nhân vật</strong>:</p>
+
+                <button type="button" onclick="activateDorayakiTier(1)" data-tier="1" class="dorayaki-tier-btn w-full p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white">1 Dorayaki • Mức Thường</div>
+                        <p class="text-[11px] text-gray-400">Nhịp trò chuyện tự nhiên, bình thường như mặc định.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold shrink-0 inline-flex items-center gap-1">1 <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg></span>
+                </button>
+
+                <button type="button" onclick="activateDorayakiTier(2)" data-tier="2" class="dorayaki-tier-btn w-full p-3 rounded-2xl bg-white/5 hover:bg-cyan-500/10 border border-cyan-500/25 text-left transition flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-cyan-200">2 Dorayaki • Mức Khá</div>
+                        <p class="text-[11px] text-gray-400">Câu thoại mượt hơn, phản hồi có chiều sâu và bắt ý tốt hơn.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold shrink-0 inline-flex items-center gap-1">2 <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg></span>
+                </button>
+
+                <button type="button" onclick="activateDorayakiTier(4)" data-tier="4" class="dorayaki-tier-btn w-full p-3 rounded-2xl bg-white/5 hover:bg-purple-500/10 border border-purple-500/30 text-left transition flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-purple-200">4 Dorayaki • Mức Sâu</div>
+                        <p class="text-[11px] text-gray-400">Sắc sảo hơn, lồng ghép hành động &lt;...&gt; tinh tế bám sát tâm lý.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 text-xs font-bold shrink-0 inline-flex items-center gap-1">4 <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg></span>
+                </button>
+
+                <button type="button" onclick="activateDorayakiTier(9)" data-tier="9" class="dorayaki-tier-btn w-full p-3 rounded-2xl bg-gradient-to-r from-pink-500/15 to-amber-500/15 hover:from-pink-500/25 hover:to-amber-500/25 border border-pink-400/40 text-left transition flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-pink-200">9 Dorayaki • Mức Cảm Xúc</div>
+                        <p class="text-[11px] text-gray-300">Giàu nội tâm, sắc thái cảm xúc chân thực &amp; cuốn hút tối đa.</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/30 text-amber-200 text-xs font-bold shrink-0 inline-flex items-center gap-1">9 <svg class="inline-block w-4 h-4 align-[-2px] shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.65"/></svg></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9B. MODAL DORAYAKI TRONG HỒ SƠ (SỐ DƯ + ĐIỂM DANH 7 NGÀY + XEM QUẢNG CÁO) -->
+    <div id="dorayaki-profile-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-md rounded-3xl overflow-hidden border border-amber-400/35 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-amber-950/40 to-purple-950/30">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center"><svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="20.5" rx="12.5" ry="6" fill="#C97B2B" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="16" cy="17.5" rx="12" ry="4.5" fill="#5A1F1A"/><ellipse cx="16" cy="13.5" rx="12.5" ry="7" fill="#E59A3C" stroke="#7C3E0B" stroke-width="1.4"/><ellipse cx="12.5" cy="10.5" rx="4.5" ry="1.8" fill="#F8C678" opacity="0.7"/></svg></div>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">Ví Dorayaki</h3>
+                        <p class="text-xs text-amber-200">Hiện có: <strong id="profile-modal-dorayaki-balance" class="text-amber-300">0</strong> Dorayaki</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('dorayaki-profile-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-4">
+                <!-- Điểm danh 7 ngày -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300" data-i18n="dora_checkin7">Điểm danh 7 ngày</h4>
+                        <span id="checkin-streak-label" class="text-[11px] text-gray-300 font-medium">Chuỗi: 0/7 ngày</span>
+                    </div>
+                    <div id="checkin-7days-grid" class="grid grid-cols-4 gap-2">
+                        <!-- 7 days rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Xem quảng cáo kiếm thêm Dorayaki -->
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h4 class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-clapperboard text-pink-400"></i> <span data-i18n="dora_watch_ad">Xem quảng cáo kiếm thêm Dorayaki</span>
+                            </h4>
+                            <p class="text-[11px] text-gray-400">Nhận ngay +5 Dorayaki sau khi xem xong.</p>
+                        </div>
+                        <button type="button" id="btn-watch-ad-dorayaki" onclick="watchAdForDorayaki()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-pink-500 hover:from-amber-400 hover:to-pink-400 text-white text-xs font-bold shadow-md transition active:scale-95 shrink-0">
+                            Xem (+5)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Giới thiệu bạn bè (+100 Dorayaki mỗi bên) -->
+                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-pink-500/10 to-purple-500/10 border border-pink-400/25 space-y-2.5">
+                    <div>
+                        <h4 class="text-xs font-bold text-pink-200 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-plus text-pink-400"></i> <span data-i18n="dora_referral">Giới thiệu bạn bè (+100 Dorayaki)</span>
+                        </h4>
+                        <p class="text-[11px] text-gray-300 mt-0.5">Giới thiệu thành công 1 bạn mới, cả người giới thiệu và người nhập mã đều nhận +100 Dorayaki.</p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-2">
+                        <div class="min-w-0">
+                            <span class="text-[10px] text-gray-400 block">Mã mời của bạn</span>
+                            <strong id="my-referral-code" class="text-xs font-mono font-bold text-amber-300 tracking-wider">NOMO-0000</strong>
+                        </div>
+                        <button type="button" onclick="copyReferralCode()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/35 text-[11px] font-semibold shrink-0 transition active:scale-95">
+                            <i class="fa-regular fa-copy mr-1"></i>Sao chép mã
+                        </button>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <input type="text" id="referral-code-input" placeholder="Nhập mã giới thiệu của bạn bè..." class="flex-1 min-w-0 bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-pink-400">
+                        <button type="button" id="btn-apply-referral" onclick="applyReferralCode()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white text-[11px] font-bold shrink-0 transition active:scale-95">
+                            Áp dụng / Nhận thưởng
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nhiệm vụ TikTok -->
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-cyan-500/25 space-y-3">
+                    <div>
+                        <h4 class="text-xs font-bold text-cyan-200 flex items-center gap-1.5">
+                            <i class="fa-brands fa-tiktok text-cyan-300"></i> <span data-i18n="dora_tiktok">Nhiệm vụ TikTok nhận Dorayaki</span>
+                        </h4>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Chọn mốc lượt xem đạt được, tải ảnh chụp màn hình &amp; dán link video để gửi duyệt.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-1.5" id="tiktok-milestones-grid">
+                        <button type="button" onclick="selectTiktokMilestone(500)" data-ms="500" class="tiktok-ms-btn p-2 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-left transition">
+                            <div class="text-[11px] font-bold text-white">500 lượt xem</div>
+                            <div class="text-[10px] text-amber-300 font-semibold">+50 Dorayaki</div>
+                        </button>
+                        <button type="button" onclick="selectTiktokMilestone(1000)" data-ms="1000" class="tiktok-ms-btn p-2 rounded-xl bg-white/5 border border-white/10 text-left transition">
+                            <div class="text-[11px] font-bold text-white">1.000 lượt xem</div>
+                            <div class="text-[10px] text-amber-300 font-semibold">+100 Dorayaki</div>
+                        </button>
+                        <button type="button" onclick="selectTiktokMilestone(4000)" data-ms="4000" class="tiktok-ms-btn p-2 rounded-xl bg-white/5 border border-white/10 text-left transition">
+                            <div class="text-[11px] font-bold text-white">4.000 lượt xem</div>
+                            <div class="text-[10px] text-amber-300 font-semibold">+400 Dorayaki</div>
+                        </button>
+                        <button type="button" onclick="selectTiktokMilestone(10000)" data-ms="10000" class="tiktok-ms-btn p-2 rounded-xl bg-white/5 border border-white/10 text-left transition">
+                            <div class="text-[11px] font-bold text-white">10.000 lượt xem</div>
+                            <div class="text-[10px] text-amber-300 font-semibold">+4.000 Dorayaki</div>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <input type="url" id="tiktok-video-url" placeholder="Dán link video TikTok (https://www.tiktok.com/...)" class="w-full bg-black/40 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-400">
+
+                        <div class="flex items-center gap-2">
+                            <label class="flex-1 cursor-pointer px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-gray-200 flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-image text-cyan-300"></i>
+                                <span id="tiktok-upload-label">Tải ảnh chụp màn hình</span>
+                                <input type="file" accept="image/*" class="hidden" onchange="handleTiktokScreenshotUpload(event)">
+                            </label>
+                            <button type="button" onclick="submitTiktokMission()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white text-xs font-bold shrink-0 transition active:scale-95">
+                                Gửi xác minh
+                            </button>
+                        </div>
+
+                        <div id="tiktok-preview-wrap" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black/40 p-1.5">
+                            <img id="tiktok-preview-img" src="" alt="Preview" class="w-full max-h-36 object-contain rounded-lg">
+                        </div>
+                    </div>
+
+                    <div id="tiktok-user-submissions" class="space-y-1.5 pt-1">
+                        <!-- User TikTok submissions rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 10. MODAL: NHẬP MÃ PIN ADMIN ẨN -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-xs rounded-3xl overflow-hidden border border-amber-400/35 shadow-2xl">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-white flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-400"></i> Xác thực Admin
+                </h3>
+                <button type="button" onclick="closeModal('admin-pin-modal')" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="p-4 space-y-3">
+                <input type="password" id="admin-pin-input" inputmode="text" autocapitalize="none" autocomplete="off" required placeholder="Nhập mật khẩu admin..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-center text-sm tracking-widest text-white focus:outline-none focus:border-amber-400">
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-pink-500 text-white text-xs font-bold">Mở khóa Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 11. MODAL: ADMIN 2 TAB (KIỂM DUYỆT TIKTOK + GỬI THÔNG BÁO) -->
+    <div id="admin-tiktok-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-2xl rounded-3xl overflow-hidden border border-cyan-400/35 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-cyan-950/50 to-purple-950/40">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-cyan-300 text-lg"></i>
+                    <div>
+                        <h3 class="font-display font-bold text-base text-white">Quản Trị Hệ Thống</h3>
+                        <p class="text-[11px] text-cyan-200">Khu vực dành riêng cho tài khoản Admin</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="loadAdminTiktokSubmissions()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-white font-semibold">
+                        <i class="fa-solid fa-rotate mr-1"></i>Tải lại
+                    </button>
+                    <button type="button" onclick="closeModal('admin-tiktok-modal')" class="p-2 rounded-xl hover:bg-white/10 text-gray-400">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin 2-Tab Switcher -->
+            <div class="px-4 pt-3 pb-2 border-b border-white/10 flex items-center gap-2 bg-black/25">
+                <button type="button" id="admin-tab-btn-tiktok" onclick="switchAdminTab('tiktok')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white shadow-md transition">
+                    <i class="fa-brands fa-tiktok mr-1.5"></i>Kiểm duyệt phần thưởng TikTok
+                </button>
+                <button type="button" id="admin-tab-btn-announce" onclick="switchAdminTab('announce')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">
+                    <i class="fa-solid fa-bullhorn mr-1.5 text-pink-300"></i>Gửi thông báo
+                </button>
+            </div>
+
+            <!-- TAB 1: KIỂM DUYỆT PHẦN THƯỞNG TIKTOK (GIỮ NGUYÊN 100%) -->
+            <div id="admin-tab-tiktok" class="p-4 overflow-y-auto space-y-3 flex-1">
+                <div id="admin-tiktok-list" class="space-y-3">
+                    <!-- Pending & processed submissions rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 2: GỬI THÔNG BÁO CẬP NHẬT MỚI -->
+            <div id="admin-tab-announce" class="hidden p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Tiêu đề thông báo *</label>
+                    <input type="text" id="admin-announce-title" placeholder="VD: Cập nhật tính năng mới v2.6..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-300 mb-1">Nội dung thông báo *</label>
+                    <textarea id="admin-announce-body" rows="5" placeholder="Nhập nội dung chi tiết thông báo cập nhật gửi tới tất cả người dùng..." class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"></textarea>
+                </div>
+                <button type="button" onclick="sendSystemAnnouncement()" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-400 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition active:scale-95">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i>Gửi thông báo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 12. MODAL: CHUÔNG THÔNG BÁO (TƯƠNG TÁC CÁ NHÂN & CẬP NHẬT MỚI) -->
+    <div id="notifications-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-md rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex flex-col max-h-[85vh]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bell text-pink-400"></i> Thông Báo
+                </h3>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="markAllNotificationsRead()" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-[11px] text-cyan-200 font-semibold">Đã đọc hết</button>
+                    <button type="button" onclick="closeModal('notifications-modal')" class="p-1.5 rounded-xl hover:bg-white/10 text-gray-400">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="notifications-list" class="p-4 overflow-y-auto space-y-2.5 flex-1">
+                <!-- Rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 13. MODAL: HỒ SƠ CÁ NHÂN CHI TIẾT CỦA TÔI -->
+    <div id="my-personal-profile-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-center justify-center p-3 sm:p-4">
+        <div class="glass w-full max-w-md rounded-3xl overflow-hidden border border-pink-400/30 shadow-2xl flex flex-col max-h-[88vh]">
+            <div class="p-4 border-b border-white/10 flex items-center justify-between bg-gradient-to-r from-pink-950/40 to-purple-950/30">
+                <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-pink-400"></i> Hồ Sơ Cá Nhân
+                </h3>
+                <button type="button" onclick="closeModal('my-personal-profile-modal')" class="p-1.5 rounded-xl hover:bg-white/10 text-gray-400">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-full bg-white/10 border-2 border-pink-500/70 flex items-center justify-center overflow-hidden shrink-0">
+                        <i id="personal-modal-avatar-icon" class="fa-solid fa-user text-gray-300 text-2xl"></i>
+                        <img id="personal-modal-avatar-img" src="" alt="Avatar" class="hidden w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <h4 id="personal-modal-name" class="font-display font-bold text-lg text-white truncate">Bạn</h4>
+                        <p id="personal-modal-meta" class="text-xs text-pink-300"></p>
+                        <p id="personal-modal-bio" class="text-xs text-gray-300 mt-1 line-clamp-2"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                        <div id="stat-total-followers" class="font-display font-extrabold text-lg text-pink-300">0</div>
+                        <div class="text-[10px] text-gray-400 mt-0.5">Tổng lượt theo dõi</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                        <div id="stat-total-likes" class="font-display font-extrabold text-lg text-rose-300">0</div>
+                        <div class="text-[10px] text-gray-400 mt-0.5">Tổng lượt thích</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                        <div id="stat-total-other-chats" class="font-display font-extrabold text-lg text-cyan-300">0</div>
+                        <div class="text-[10px] text-gray-400 mt-0.5">Lượt người khác chat</div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="closeModal('my-personal-profile-modal'); openUserSettingsModal('profile');" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 transition">
+                    <i class="fa-solid fa-pen mr-1.5"></i> Chỉnh sửa hồ sơ cá nhân
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         FIREBASE SDK MODULE (FIRESTORE: ai_memory & ai_keywords)
+         ========================================================================= -->
+    
+    <div id="root"></div>
+    <script type="module" src="/nomonchi-firebase.js"></script>
+    <script src="/nomonchi-app.js" defer></script>
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

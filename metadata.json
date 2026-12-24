@@ -1,0 +1,6 @@
+{
+  "name": "Nomonchi",
+  "description": "Nomonchi - Trò chuyện cùng Tri kỷ AI với hệ thống cấp độ cảm xúc hai chiều từ -100% đến 200%, cài đặt nhanh PWA và sẵn sàng đóng gói Android APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
